@@ -2,6 +2,7 @@ use super::{
     Accept, Circle, EntityKind, Handle, Input, Interactive, Prompt, Result, Session, Step, TanObj, Value, Vec2, added, bad, circle, curves, f64_req,
     line, number, other, point_param, point_req, raised,
 };
+use crate::cmd::inquiry::fmt_d;
 use cadcraft_doc::Entity;
 use std::sync::Arc as Shared;
 
@@ -92,7 +93,7 @@ impl Interactive for TanCircleM {
                 _ => {
                     let r = s.try_doc().map(|d| d.header.f64("CIRCLERAD", 0.0)).unwrap_or(0.0);
                     let p = Prompt::new("Specify radius of circle", Accept::POINT_OR_NUMBER).base_opt(self.picks.last().map(|x| x.1.1)).distance();
-                    if r > 0.0 { p.default(format!("{r:.4}")) } else { p }
+                    if r > 0.0 { p.default(fmt_d(s, r)) } else { p }
                 }
             }
         } else {
